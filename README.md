@@ -312,9 +312,252 @@ Recommended version:
 bash
 Node v20
 
-# Face Recognition `README.md`
+## 2. MongoDB
 
-markdown
+Install MongoDB locally  
+OR use MongoDB Atlas.
+
+---
+
+## 3. Fast2SMS Account
+
+Create account:
+
+https://www.fast2sms.com
+
+Recharge wallet with minimum ₹100 to enable API access.
+
+---
+
+# 📦 Installation
+
+## Step 1 — Navigate to backend folder
+
+```bash
+cd backend/auth
+```
+
+---
+
+## Step 2 — Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+# 📄 Environment Variables
+
+Create a `.env` file inside the backend folder.
+
+Example:
+
+```env
+PORT=5001
+
+MONGO_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_secret_key
+
+COOKIE_SAMESITE=None
+
+NODE_ENV=false
+```
+
+---
+
+# 🚀 Running the Backend
+
+## Development Mode
+
+```bash
+npm run dev
+```
+
+OR
+
+```bash
+nodemon authservice.js
+```
+
+---
+
+# 🌐 Backend URL
+
+```text
+http://localhost:5001
+```
+
+---
+
+# 📡 API Endpoints
+
+## 🔑 Authentication Routes
+
+### Register User
+
+```http
+POST /auth/signup
+```
+
+### Login User
+
+```http
+POST /auth/login
+```
+
+---
+
+## 📲 OTP Routes
+
+### Send OTP
+
+```http
+POST /authOTP/otp/send
+```
+
+### Verify OTP
+
+```http
+POST /authOTP/otp/verify
+```
+
+---
+
+# 📥 Sample Request Bodies
+
+## Signup
+
+```json
+{
+  "username": "627469750807",
+  "phoneNumber": "9080364325",
+  "age": 21,
+  "adharID": "627469750807",
+  "email": "9080364325@umeed.com",
+  "password": "9080364325"
+}
+```
+
+---
+
+## Login
+
+```json
+{
+  "email": "9080364325@umeed.com",
+  "password": "9080364325"
+}
+```
+
+---
+
+## Send OTP
+
+```json
+{
+  "mobileNumber": "9080364325"
+}
+```
+
+---
+
+## Verify OTP
+
+```json
+{
+  "mobileNumber": "9080364325",
+  "otp": "1234"
+}
+```
+
+---
+
+# 🔄 Authentication Flow
+
+```text
+User Registers
+        ↓
+User Logs In
+        ↓
+OTP Sent to Mobile
+        ↓
+OTP Verification
+        ↓
+JWT Token Generated
+        ↓
+User Authenticated
+```
+
+---
+
+# 🔐 Security Features
+
+- Password hashing using bcrypt
+- JWT-based authentication
+- HTTP-only cookies
+- OTP verification
+- Aadhaar-linked authentication
+- MongoDB secure storage
+
+---
+
+# ⚠️ Important Notes
+
+Restart backend after:
+
+- Changing `.env`
+- Updating routes
+- Modifying CORS settings
+
+---
+
+## CORS Configuration
+
+Ensure frontend URL matches:
+
+```js
+origin: "http://localhost:5173"
+```
+
+---
+
+# 🧹 Common Issues & Fixes
+
+## OTP Not Sending
+
+- Verify Fast2SMS wallet balance
+- Ensure API key is valid
+- Restart backend server
+
+---
+
+## MongoDB Connection Failed
+
+Check:
+
+```env
+MONGO_URI
+```
+
+is correct.
+
+---
+
+## CORS Error
+
+Ensure backend contains:
+
+```js
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+);
+```
+
 # 🧠 Face Recognition Service
 
 This microservice provides AI-powered facial authentication for the Blockchain-Based Voting System.
@@ -369,6 +612,175 @@ cd face-recognition
 
 ---
 
+## Step 2 — Create Virtual Environment
+
+### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+---
+
+### Linux / Mac
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+---
+
+## Step 3 — Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# 📄 requirements.txt
+
+```txt
+fastapi
+uvicorn
+face_recognition
+numpy
+pymongo
+python-multipart
+```
+
+---
+
+# 🚀 Running the Service
+
+```bash
+uvicorn main:app --reload
+```
+
+---
+
+# 🌐 Service URL
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+# 📡 API Endpoints
+
+## 📸 Register Face
+
+```http
+POST /register-face
+```
+
+### Parameters
+
+| Parameter | Type |
+|---|---|
+| aadhaar | string |
+| live_file | image |
+
+---
+
+## ✅ Verify Face
+
+```http
+POST /verify-face
+```
+
+### Parameters
+
+| Parameter | Type |
+|---|---|
+| aadhaar | string |
+| live_file | image |
+
+---
+
+# 🔄 Face Verification Flow
+
+```text
+User Uploads Face
+        ↓
+Face Embedding Generated
+        ↓
+Embedding Stored in MongoDB
+        ↓
+User Attempts Verification
+        ↓
+New Face Embedding Generated
+        ↓
+AI Comparison Performed
+        ↓
+Face Matched / Rejected
+```
+
+---
+
+# 🔐 Security Features
+
+- Aadhaar hashing
+- AI-powered face comparison
+- Embedding-based verification
+- Duplicate prevention
+- Secure MongoDB storage
+
+---
+
+# ⚠️ Important Notes
+
+## Ensure Camera Permissions Are Enabled
+
+The browser must allow webcam access.
+
+---
+
+## Verification Tips
+
+- Use proper lighting
+- Ensure face is clearly visible
+- Avoid blurry webcam captures
+
+---
+
+## Restart FastAPI After Changes
+
+```bash
+uvicorn main:app --reload
+```
+
+---
+
+# 🧹 Common Issues & Fixes
+
+## No Face Detected
+
+- Improve lighting
+- Keep face centered
+- Remove blur
+
+---
+
+## MongoDB Connection Failed
+
+Ensure MongoDB service is running.
+
+---
+
+## Port Already In Use
+
+Run on another port:
+
+```bash
+uvicorn main:app --reload --port 8001
+```
+
+---
+
 # 📄 License
 
-This project is for educational purposes.
+This project is developed for educational purposes.
