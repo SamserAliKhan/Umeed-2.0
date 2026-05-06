@@ -261,6 +261,117 @@ Voting Page → Matches & displays full data
 * Graphical vote analysis
 * Public blockchain deployment
 
+# 🔐 Authentication & Backend Service
+
+This backend service powers the authentication and user management system for the Blockchain-Based Voting System.
+
+It handles:
+
+- ✅ User Registration
+- ✅ User Login
+- ✅ OTP Generation & Verification
+- ✅ JWT Authentication
+- ✅ MongoDB User Storage
+- ✅ Fast2SMS Integration
+- ✅ Aadhaar-linked User Management
+
+---
+
+# 🛠️ Tech Stack
+
+## 💻 Backend
+- Node.js
+- Express.js
+
+## 🗄️ Database
+- MongoDB
+- Mongoose
+
+## 🔑 Authentication
+- JWT (JSON Web Tokens)
+- bcrypt
+
+## 📲 OTP Service
+- Fast2SMS API
+
+## 🧰 Utilities & Middleware
+- dotenv
+- cors
+- cookie-parser
+- nodemon
+
+---
+
+# ⚙️ Prerequisites
+
+Install the following before running the backend:
+
+## 1. Node.js
+Recommended version:
+
+```bash
+Node v20
+
+
+
+
+---
+
+# Face Recognition `README.md`
+
+```markdown
+# 🧠 Face Recognition Service
+
+This microservice provides AI-powered facial authentication for the Blockchain-Based Voting System.
+
+It handles:
+
+- ✅ Face Registration
+- ✅ Face Verification
+- ✅ Aadhaar-linked Face Matching
+- ✅ Facial Embedding Generation
+- ✅ MongoDB Embedding Storage
+- ✅ AI-based Authentication
+
+---
+
+# 🛠️ Tech Stack
+
+## 🤖 AI & Face Recognition
+- Python
+- face_recognition
+- dlib
+- NumPy
+
+## ⚡ Backend Framework
+- FastAPI
+- Uvicorn
+
+## 🗄️ Database
+- MongoDB
+
+## 🧰 Utilities
+- python-multipart
+- pymongo
+
+---
+
+# ⚙️ Prerequisites
+
+Install the following:
+
+- Python 3.10+
+- MongoDB
+
+---
+
+# 📦 Installation
+
+## Step 1 — Navigate to face recognition folder
+
+```bash
+cd face-recognition
+
 ---
 
 # 📄 License
