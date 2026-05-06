@@ -309,17 +309,12 @@ Install the following before running the backend:
 ## 1. Node.js
 Recommended version:
 
-```bash
+bash
 Node v20
-
-
-
-
----
 
 # Face Recognition `README.md`
 
-```markdown
+markdown
 # 🧠 Face Recognition Service
 
 This microservice provides AI-powered facial authentication for the Blockchain-Based Voting System.
@@ -369,7 +364,7 @@ Install the following:
 
 ## Step 1 — Navigate to face recognition folder
 
-```bash
+bash
 cd face-recognition
 
 ---
